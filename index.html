@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#174f86">
+  <title>จัดการคู่มือคัดกรองผู้บริจาคโลหิต</title>
+  <link rel="manifest" href="./manifest.webmanifest?v=icon2">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=icon2">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=icon2">
+  <style>
+    :root{--navy:#174f86;--deep:#123b67;--blue:#3379ba;--red:#d83340;--green:#13825a;--amber:#a76600;--bg:#f2f6fb;--card:#fff;--text:#263443;--muted:#718093;--line:#dfe7f0;--shadow:0 12px 30px rgba(25,63,101,.11);--radius:20px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .topbar{position:sticky;top:0;z-index:20;color:#fff;background:linear-gradient(135deg,var(--deep),var(--blue));padding:max(12px,env(safe-area-inset-top)) 14px 12px;box-shadow:0 6px 20px rgba(16,53,89,.2)}
+    .topbar-inner{width:min(1120px,100%);margin:auto;display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.top-title{min-width:0;flex:1}.top-title h1{font-size:1.05rem;line-height:1.25;margin:0}.top-title p{margin:3px 0 0;font-size:.76rem;opacity:.82}.top-actions{display:flex;gap:7px}.icon-btn{width:42px;height:42px;border:1px solid rgba(255,255,255,.28);border-radius:13px;color:#fff;background:rgba(255,255,255,.1);display:grid;place-items:center}
+    .page{width:min(1120px,calc(100% - 22px));margin:18px auto;padding-bottom:calc(30px + env(safe-area-inset-bottom))}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .login-wrap{min-height:calc(100vh - 120px);display:grid;place-items:center}.login-card{width:min(450px,100%);padding:24px}.login-head{text-align:center;margin-bottom:22px}.login-head img{width:88px;height:88px;border-radius:24px}.login-head h2{margin:12px 0 4px;color:var(--navy)}.login-head p{margin:0;color:var(--muted);font-size:.9rem}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-weight:800;color:#34506c;font-size:.88rem}.input,.select,.textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;background:#fbfcfe;color:var(--text);padding:12px 13px;outline:0}.textarea{min-height:120px;resize:vertical;line-height:1.6}.input:focus,.select:focus,.textarea:focus{border-color:#79afe0;box-shadow:0 0 0 4px rgba(51,121,186,.11);background:#fff}
+    .btn{border:0;border-radius:13px;padding:11px 15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{color:#fff;background:var(--navy)}.btn-red{color:#fff;background:var(--red)}.btn-green{color:#fff;background:var(--green)}.btn-amber{color:#fff;background:var(--amber)}.btn-outline{color:var(--navy);background:#fff;border:1.5px solid var(--navy)}.btn-soft{color:var(--navy);background:#eaf3fb}.btn-danger-soft{color:#a5212d;background:#fff0f2}.btn:disabled{opacity:.5;cursor:not-allowed}.btn-block{width:100%}
+    .alert{padding:11px 13px;border-radius:13px;margin:12px 0;font-size:.88rem;line-height:1.5}.alert-error{color:#9f2330;background:#fff0f2;border:1px solid #ffd1d6}.alert-success{color:#0b704c;background:#eaf9f2;border:1px solid #bdebd7}.alert-info{color:#174f86;background:#eaf3fb;border:1px solid #cfe2f3}
+    .summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.summary-card{padding:15px}.summary-card span{display:block;color:var(--muted);font-size:.77rem;font-weight:700}.summary-card strong{display:block;margin-top:5px;font-size:1.55rem;color:var(--navy)}
+    .toolbar{padding:14px;margin-bottom:14px}.toolbar-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.search{flex:1;min-width:220px}.toolbar .input{margin:0}.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px}.filter-btn{border:1px solid var(--line);border-radius:12px;background:#fff;color:#53677b;padding:9px 8px;font-weight:800;font-size:.8rem}.filter-btn.active{color:#fff;background:var(--navy);border-color:var(--navy)}
+    .list{display:grid;gap:10px}.item{padding:16px}.item-head{display:flex;align-items:flex-start;gap:10px}.item-main{min-width:0;flex:1}.badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:7px}.badge{border-radius:999px;padding:4px 8px;font-size:.69rem;font-weight:900}.badge-group{color:var(--navy);background:#eaf3fb}.badge-version{color:#53677b;background:#eef2f6}.status-draft{color:#73520b;background:#fff3ce}.status-pending_review{color:#174f86;background:#dceeff}.status-published{color:#08704b;background:#daf6ea}.status-returned{color:#9f2330;background:#ffe2e5}.status-archived{color:#5f6975;background:#e8ebef}.item h3{margin:0;font-size:1.02rem;line-height:1.5}.meta{margin-top:6px;color:var(--muted);font-size:.77rem;line-height:1.5}.item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.item-actions .btn{padding:8px 11px;font-size:.78rem}
+    .empty{padding:50px 20px;text-align:center;color:var(--muted)}
+    .modal{position:fixed;inset:0;z-index:50;background:rgba(17,35,55,.5);display:grid;place-items:end center;padding:0}.modal-panel{width:min(900px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -15px 50px rgba(0,0,0,.22)}.modal-head{position:sticky;top:-18px;z-index:2;background:#fff;display:flex;align-items:center;gap:10px;padding:5px 0 12px;border-bottom:1px solid var(--line);margin-bottom:15px}.modal-head h2{margin:0;flex:1;color:var(--navy);font-size:1.12rem}.close-btn{width:40px;height:40px;border:0;border-radius:12px;background:#edf3f8;color:#53677b;font-size:1.25rem}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.span-2{grid-column:1/-1}.form-actions{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);margin:8px -18px calc(-18px - env(safe-area-inset-bottom));padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+    .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;min-width:220px;max-width:calc(100% - 30px);padding:11px 14px;border-radius:999px;color:#fff;background:#263443;text-align:center;font-size:.84rem;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    @media(max-width:760px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.span-2{grid-column:auto}.top-title p{display:none}.page{margin-top:12px}.item{padding:14px}.modal-panel{max-height:96vh}}
+    @media(min-width:820px){.modal{place-items:center;padding:20px}.modal-panel{border-radius:24px;max-height:92vh}.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<header id="topbar" class="topbar hidden">
+  <div class="topbar-inner">
+    <img class="logo" src="./icons/icon-192.png?v=icon2" alt="">
+    <div class="top-title"><h1>จัดการคู่มือคัดกรองผู้บริจาคโลหิต</h1><p id="userLine">กำลังตรวจสอบสิทธิ์…</p></div>
+    <div class="top-actions">
+      <button id="openPublicBtn" class="icon-btn" title="เปิดแอปคู่มือ" aria-label="เปิดแอปคู่มือ">↗</button>
+      <button id="logoutBtn" class="icon-btn" title="ออกจากระบบ" aria-label="ออกจากระบบ">⇥</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section id="loginView" class="login-wrap">
+    <div class="login-card card">
+      <div class="login-head"><img src="./icons/icon-192.png?v=icon2" alt=""><h2>เข้าสู่ระบบจัดการข้อมูล</h2><p>สำหรับมัสและแพทย์ที่ได้รับสิทธิ์เท่านั้น</p></div>
+      <div id="configWarning" class="alert alert-error hidden">ยังไม่ได้ตั้งค่า Supabase ในไฟล์ config.js</div>
+      <form id="loginForm">
+        <div class="field"><label for="email">อีเมล</label><input id="email" class="input" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">รหัสผ่าน</label><input id="password" class="input" type="password" autocomplete="current-password" required></div>
+        <div id="loginError" class="alert alert-error hidden"></div>
+        <button id="loginBtn" class="btn btn-primary btn-block" type="submit">เข้าสู่ระบบ</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div id="appMessage"></div>
+    <div class="summary">
+      <div class="summary-card card"><span>ทั้งหมด</span><strong id="sumAll">0</strong></div>
+      <div class="summary-card card"><span>ฉบับร่าง</span><strong id="sumDraft">0</strong></div>
+      <div class="summary-card card"><span>รอตรวจสอบ</span><strong id="sumPending">0</strong></div>
+      <div class="summary-card card"><span>เผยแพร่แล้ว</span><strong id="sumPublished">0</strong></div>
+    </div>
+    <section class="toolbar card">
+      <div class="toolbar-top">
+        <input id="searchInput" class="input search" type="search" placeholder="ค้นหาชื่อโรค ยา หรือคำสำคัญ">
+        <button id="newBtn" class="btn btn-red" type="button">＋ เพิ่มข้อมูล</button>
+        <button id="refreshBtn" class="btn btn-soft" type="button">↻ รีเฟรช</button>
+      </div>
+      <div id="filters" class="filters"></div>
+    </section>
+    <section id="itemList" class="list"></section>
+  </section>
+</main>
+
+<div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <div class="modal-head"><h2 id="modalTitle">เพิ่มข้อมูล</h2><button id="closeModal" class="close-btn" type="button" aria-label="ปิด">×</button></div>
+    <form id="itemForm">
+      <input id="itemId" type="hidden"><input id="entryKey" type="hidden"><input id="itemVersion" type="hidden">
+      <div class="form-grid">
+        <div class="field"><label for="majorGroup">หมวดหลัก *</label><select id="majorGroup" class="select" required></select></div>
+        <div class="field"><label for="category">หมวดหมู่ต้นฉบับ *</label><input id="category" class="input" required></div>
+        <div class="field"><label for="titleTh">ชื่อรายการภาษาไทย *</label><input id="titleTh" class="input" required></div>
+        <div class="field"><label for="titleEn">ชื่อภาษาอังกฤษ</label><input id="titleEn" class="input"></div>
+        <div class="field span-2"><label for="keywords">คำค้นหา</label><textarea id="keywords" class="textarea" style="min-height:85px"></textarea></div>
+        <div class="field span-2"><label for="screeningCriteria">เกณฑ์การคัดกรอง *</label><textarea id="screeningCriteria" class="textarea" required></textarea></div>
+        <div class="field span-2"><label for="deferralPeriod">ระยะเวลางดบริจาค *</label><textarea id="deferralPeriod" class="textarea" required></textarea></div>
+        <div class="field"><label for="sourceReference">แหล่งอ้างอิง</label><textarea id="sourceReference" class="textarea" style="min-height:90px"></textarea></div>
+        <div class="field"><label for="effectiveDate">วันที่เริ่มใช้</label><input id="effectiveDate" class="input" type="date"><label for="notes" style="margin-top:10px">หมายเหตุ</label><textarea id="notes" class="textarea" style="min-height:90px"></textarea></div>
+        <div id="reviewField" class="field span-2 hidden"><label for="reviewNotes">หมายเหตุจากแพทย์</label><textarea id="reviewNotes" class="textarea" style="min-height:85px"></textarea></div>
+      </div>
+      <div class="form-actions">
+        <button id="saveDraftBtn" class="btn btn-primary" type="submit">บันทึกฉบับร่าง</button>
+        <button id="saveAndReviewBtn" class="btn btn-amber" type="button">บันทึกและส่งตรวจ</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="./config.js"></script>
+<script>
+'use strict';
+const APP_VERSION='1.0.0';
+const GROUPS=['คุณสมบัติทั่วไป','ร่างกายพื้นฐาน','สุขภาพและโรคประจำตัว','ยาและอาหารเสริม','วัคซีน','โรคติดเชื้อ','หัตถการและการผ่าตัด','พฤติกรรมและความเสี่ยง','สุขภาพสตรี','การเดินทาง'];
+const STATUSES=[['all','ทั้งหมด'],['draft','ฉบับร่าง'],['pending_review','รอตรวจสอบ'],['returned','ส่งกลับแก้ไข'],['published','เผยแพร่แล้ว'],['archived','ยกเลิกใช้งาน']];
+const STATUS_LABEL={draft:'ฉบับร่าง',pending_review:'รอตรวจสอบ',returned:'ส่งกลับแก้ไข',published:'เผยแพร่แล้ว',archived:'ยกเลิกใช้งาน'};
+const $=id=>document.getElementById(id);
+let session=null, roleInfo=null, items=[], activeStatus='all', searchText='', editingItem=null;
+
+function configured(){const c=window.CNMI_CONFIG||{};return c.SUPABASE_URL&&c.SUPABASE_ANON_KEY&&!c.SUPABASE_URL.includes('YOUR-PROJECT')&&!c.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE')}
+function escapeHtml(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')}
+function normalize(v){return String(v??'').normalize('NFKC').toLocaleLowerCase('th').replace(/\s+/g,' ').trim()}
+function fmtDate(v){if(!v)return'-';try{return new Intl.DateTimeFormat('th-TH',{dateStyle:'medium',timeStyle:'short'}).format(new Date(v))}catch{return v}}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.add('hidden'),2300)}
+function showError(msg){$('appMessage').innerHTML=`<div class="alert alert-error">${escapeHtml(msg)}</div>`}
+function clearMessage(){$('appMessage').innerHTML=''}
+function getConfig(){return window.CNMI_CONFIG||{}}
+function authHeaders(){const c=getConfig();return{apikey:c.SUPABASE_ANON_KEY,Authorization:`Bearer ${session?.access_token||c.SUPABASE_ANON_KEY}`,'Content-Type':'application/json'}}
+
+async function authRequest(path,options={}){const c=getConfig();const r=await fetch(`${c.SUPABASE_URL}/auth/v1/${path}`,{...options,headers:{apikey:c.SUPABASE_ANON_KEY,'Content-Type':'application/json',...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.msg||data.error_description||data.message||`HTTP ${r.status}`);return data}
+async function rest(path,options={}){const c=getConfig();const r=await fetch(`${c.SUPABASE_URL}/rest/v1/${path}`,{...options,headers:{...authHeaders(),Prefer:options.prefer||'return=representation',...(options.headers||{})}});if(r.status===204)return null;const data=await r.json().catch(()=>null);if(!r.ok){if(r.status===401){logout(false)}throw new Error(data?.message||data?.hint||`HTTP ${r.status}`)}return data}
+
+function saveSession(s){session=s;localStorage.setItem('donorGuideAdminSession',JSON.stringify(s))}
+function loadSession(){try{session=JSON.parse(localStorage.getItem('donorGuideAdminSession')||'null')}catch{session=null}}
+async function refreshSession(){if(!session?.refresh_token)return false;try{const s=await authRequest('token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})});saveSession(s);return true}catch{return false}}
+async function ensureSession(){loadSession();if(!session)return false;const expiresAt=(session.expires_at||0)*1000;if(expiresAt&&Date.now()>expiresAt-60000){return await refreshSession()}return true}
+
+async function login(email,password){const s=await authRequest('token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});if(!s.expires_at)s.expires_at=Math.floor(Date.now()/1000)+(s.expires_in||3600);saveSession(s);await enterApp()}
+function logout(show=true){localStorage.removeItem('donorGuideAdminSession');session=null;roleInfo=null;items=[];$('topbar').classList.add('hidden');$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');if(show)toast('ออกจากระบบแล้ว')}
+
+async function getRole(){const uid=session?.user?.id;if(!uid)throw new Error('ไม่พบบัญชีผู้ใช้');const rows=await rest(`donor_guide_user_roles?user_id=eq.${encodeURIComponent(uid)}&is_active=eq.true&select=role,display_name&limit=1`,{method:'GET'});if(!rows?.length)throw new Error('บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน');if(!['owner','physician'].includes(rows[0].role))throw new Error('สิทธิ์ของบัญชีไม่ถูกต้อง');return rows[0]}
+async function enterApp(){try{roleInfo=await getRole();$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('topbar').classList.remove('hidden');$('userLine').textContent=`${roleInfo.display_name||session.user.email} · ${roleInfo.role==='physician'?'แพทย์ผู้อนุมัติ':'ผู้ดูแลข้อมูล'}`;$('reviewField').classList.toggle('hidden',roleInfo.role!=='physician');await loadItems()}catch(e){logout(false);$('loginError').textContent=e.message;$('loginError').classList.remove('hidden')}}
+
+async function loadItems(){clearMessage();$('itemList').innerHTML='<div class="card empty">กำลังเปิดข้อมูล…</div>';try{items=await rest('donor_guide_items?select=*&order=updated_at.desc&limit=1000',{method:'GET'})||[];render()}catch(e){showError(`เปิดข้อมูลไม่สำเร็จ: ${e.message}`);$('itemList').innerHTML=''}}
+function renderFilters(){$('filters').innerHTML=STATUSES.map(([key,label])=>`<button class="filter-btn ${activeStatus===key?'active':''}" data-status="${key}" type="button">${label}</button>`).join('');$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeStatus=b.dataset.status;render()})}
+function count(s){return s==='all'?items.length:items.filter(x=>x.status===s).length}
+function renderSummary(){$('sumAll').textContent=items.length;$('sumDraft').textContent=count('draft')+count('returned');$('sumPending').textContent=count('pending_review');$('sumPublished').textContent=count('published')}
+function visibleItems(){const q=normalize(searchText);return items.filter(x=>(activeStatus==='all'||x.status===activeStatus)&&(!q||normalize([x.title_th,x.title_en,x.keywords,x.category,x.major_group].join(' ')).includes(q)))}
+function itemActions(x){const editLabel=x.status==='published'||x.status==='archived'?'สร้างฉบับแก้ไข':'แก้ไข';let a=`<button class="btn btn-soft" data-act="edit" data-id="${x.id}">${editLabel}</button>`;if(['draft','returned'].includes(x.status))a+=`<button class="btn btn-amber" data-act="review" data-id="${x.id}">ส่งตรวจ</button>`;if(x.status==='pending_review'&&roleInfo.role==='physician')a+=`<button class="btn btn-green" data-act="publish" data-id="${x.id}">อนุมัติและเผยแพร่</button><button class="btn btn-danger-soft" data-act="return" data-id="${x.id}">ส่งกลับแก้ไข</button>`;if(x.status==='published'&&roleInfo.role==='physician')a+=`<button class="btn btn-danger-soft" data-act="archive" data-id="${x.id}">ยกเลิกใช้งาน</button>`;return a}
+function renderList(){const data=visibleItems();if(!data.length){$('itemList').innerHTML='<div class="card empty">ไม่พบข้อมูล</div>';return}$('itemList').innerHTML=data.map(x=>`<article class="item card"><div class="item-head"><div class="item-main"><div class="badges"><span class="badge status-${x.status}">${STATUS_LABEL[x.status]||x.status}</span><span class="badge badge-group">${escapeHtml(x.major_group)}</span><span class="badge badge-version">v${x.version}</span></div><h3>${escapeHtml(x.title_th)}</h3><div class="meta">${escapeHtml(x.category)}<br>แก้ไขล่าสุด ${escapeHtml(fmtDate(x.updated_at))}</div></div></div><div class="item-actions">${itemActions(x)}</div></article>`).join('');$('itemList').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>handleAction(b.dataset.act,b.dataset.id))}
+function render(){renderSummary();renderFilters();renderList()}
+
+function blankItem(){return{id:'',entry_key:'',version:1,status:'draft',major_group:GROUPS[0],category:GROUPS[0],title_th:'',title_en:'',keywords:'',screening_criteria:'',deferral_period:'',source_reference:'',effective_date:'',notes:'',review_notes:''}}
+function fillForm(x){editingItem=x;$('itemId').value=x.id||'';$('entryKey').value=x.entry_key||'';$('itemVersion').value=x.version||1;$('majorGroup').value=x.major_group||GROUPS[0];$('category').value=x.category||'';$('titleTh').value=x.title_th||'';$('titleEn').value=x.title_en||'';$('keywords').value=x.keywords||'';$('screeningCriteria').value=x.screening_criteria||'';$('deferralPeriod').value=x.deferral_period||'';$('sourceReference').value=x.source_reference||'';$('effectiveDate').value=x.effective_date||'';$('notes').value=x.notes||'';$('reviewNotes').value=x.review_notes||'';$('modalTitle').textContent=x.id?`แก้ไขข้อมูล v${x.version}`:'เพิ่มข้อมูลใหม่';$('editModal').classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeModal(){$('editModal').classList.add('hidden');document.body.style.overflow='';editingItem=null}
+function formData(status='draft'){return{major_group:$('majorGroup').value.trim(),category:$('category').value.trim(),title_th:$('titleTh').value.trim(),title_en:$('titleEn').value.trim()||null,keywords:$('keywords').value.trim()||null,screening_criteria:$('screeningCriteria').value.trim(),deferral_period:$('deferralPeriod').value.trim(),source_reference:$('sourceReference').value.trim()||null,effective_date:$('effectiveDate').value||null,notes:$('notes').value.trim()||null,review_notes:$('reviewNotes').value.trim()||null,status}}
+function validate(d){if(!d.major_group||!d.category||!d.title_th||!d.screening_criteria||!d.deferral_period)throw new Error('กรุณากรอกช่องที่มีเครื่องหมาย * ให้ครบ')}
+async function saveForm(status='draft'){const d=formData(status);validate(d);let rows;if($('itemId').value){rows=await rest(`donor_guide_items?id=eq.${encodeURIComponent($('itemId').value)}`,{method:'PATCH',body:JSON.stringify(d)})}else{rows=await rest('donor_guide_items',{method:'POST',body:JSON.stringify(d)})}closeModal();await loadItems();toast(status==='pending_review'?'ส่งให้แพทย์ตรวจแล้ว':'บันทึกฉบับร่างแล้ว');return rows?.[0]}
+
+async function createRevision(id){const rows=await rest('rpc/donor_guide_create_revision',{method:'POST',body:JSON.stringify({p_source_id:id})});return Array.isArray(rows)?rows[0]:rows}
+async function publishItem(id){await rest('rpc/donor_guide_publish',{method:'POST',body:JSON.stringify({p_item_id:id})});await loadItems();toast('อนุมัติและเผยแพร่แล้ว')}
+async function archiveItem(id){if(!confirm('ยืนยันยกเลิกการใช้งานรายการนี้?'))return;await rest('rpc/donor_guide_archive',{method:'POST',body:JSON.stringify({p_item_id:id})});await loadItems();toast('ยกเลิกการใช้งานแล้ว')}
+async function sendReview(id){await rest(`donor_guide_items?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify({status:'pending_review'})});await loadItems();toast('ส่งให้แพทย์ตรวจแล้ว')}
+async function returnItem(id){const note=prompt('ระบุสิ่งที่ต้องแก้ไข');if(note===null)return;await rest(`donor_guide_items?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify({status:'returned',review_notes:note||'ส่งกลับแก้ไข'})});await loadItems();toast('ส่งกลับแก้ไขแล้ว')}
+async function handleAction(act,id){clearMessage();try{const x=items.find(i=>i.id===id);if(!x)return;if(act==='edit'){if(['published','archived'].includes(x.status)){const draft=await createRevision(id);fillForm(draft)}else fillForm(x)}if(act==='review')await sendReview(id);if(act==='publish'){if(!confirm('ยืนยันอนุมัติและเผยแพร่ข้อมูลนี้?'))return;await publishItem(id)}if(act==='return')await returnItem(id);if(act==='archive')await archiveItem(id)}catch(e){showError(e.message)}}
+
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').classList.add('hidden');$('loginBtn').disabled=true;try{await login($('email').value.trim(),$('password').value)}catch(err){$('loginError').textContent=err.message;$('loginError').classList.remove('hidden')}finally{$('loginBtn').disabled=false}})
+$('logoutBtn').onclick=()=>logout();$('openPublicBtn').onclick=()=>window.open(getConfig().PUBLIC_APP_URL||'../','_blank','noopener');$('refreshBtn').onclick=loadItems;$('newBtn').onclick=()=>fillForm(blankItem());$('closeModal').onclick=closeModal;$('editModal').onclick=e=>{if(e.target===$('editModal'))closeModal()};$('searchInput').oninput=e=>{searchText=e.target.value;renderList()};
+$('itemForm').addEventListener('submit',async e=>{e.preventDefault();try{await saveForm('draft')}catch(err){alert(err.message)}});$('saveAndReviewBtn').onclick=async()=>{try{await saveForm('pending_review')}catch(err){alert(err.message)}};
+$('majorGroup').innerHTML=GROUPS.map(g=>`<option value="${g}">${g}</option>`).join('');
+
+(async function init(){if(!configured()){$('configWarning').classList.remove('hidden');$('loginBtn').disabled=true;return}if(await ensureSession())await enterApp()})();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
