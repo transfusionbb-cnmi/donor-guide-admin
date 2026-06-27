@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#174f86">
   <title>จัดการคู่มือคัดกรองผู้บริจาคโลหิต</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=icon2">
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=icon2">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=icon2">
+  <link rel="manifest" href="./manifest.webmanifest?v=auth104">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=auth104">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=auth104">
   <style>
     :root{--navy:#174f86;--deep:#123b67;--blue:#3379ba;--red:#d83340;--green:#13825a;--amber:#a76600;--bg:#f2f6fb;--card:#fff;--text:#263443;--muted:#718093;--line:#dfe7f0;--shadow:0 12px 30px rgba(25,63,101,.11);--radius:20px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
@@ -15,7 +15,7 @@
     .topbar-inner{width:min(1120px,100%);margin:auto;display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.top-title{min-width:0;flex:1}.top-title h1{font-size:1.05rem;line-height:1.25;margin:0}.top-title p{margin:3px 0 0;font-size:.76rem;opacity:.82}.top-actions{display:flex;gap:7px}.icon-btn{width:42px;height:42px;border:1px solid rgba(255,255,255,.28);border-radius:13px;color:#fff;background:rgba(255,255,255,.1);display:grid;place-items:center}
     .page{width:min(1120px,calc(100% - 22px));margin:18px auto;padding-bottom:calc(30px + env(safe-area-inset-bottom))}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
     .login-wrap{min-height:calc(100vh - 120px);display:grid;place-items:center}.login-card{width:min(450px,100%);padding:24px}.login-head{text-align:center;margin-bottom:22px}.login-head img{width:88px;height:88px;border-radius:24px}.login-head h2{margin:12px 0 4px;color:var(--navy)}.login-head p{margin:0;color:var(--muted);font-size:.9rem}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-weight:800;color:#34506c;font-size:.88rem}.input,.select,.textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;background:#fbfcfe;color:var(--text);padding:12px 13px;outline:0}.textarea{min-height:120px;resize:vertical;line-height:1.6}.input:focus,.select:focus,.textarea:focus{border-color:#79afe0;box-shadow:0 0 0 4px rgba(51,121,186,.11);background:#fff}
-    .btn{border:0;border-radius:13px;padding:11px 15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{color:#fff;background:var(--navy)}.btn-red{color:#fff;background:var(--red)}.btn-green{color:#fff;background:var(--green)}.btn-amber{color:#fff;background:var(--amber)}.btn-outline{color:var(--navy);background:#fff;border:1.5px solid var(--navy)}.btn-soft{color:var(--navy);background:#eaf3fb}.btn-danger-soft{color:#a5212d;background:#fff0f2}.btn:disabled{opacity:.5;cursor:not-allowed}.btn-block{width:100%}
+    .btn{border:0;border-radius:13px;padding:11px 15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{color:#fff;background:var(--navy)}.btn-red{color:#fff;background:var(--red)}.btn-green{color:#fff;background:var(--green)}.btn-amber{color:#fff;background:var(--amber)}.btn-outline{color:var(--navy);background:#fff;border:1.5px solid var(--navy)}.btn-soft{color:var(--navy);background:#eaf3fb}.btn-danger-soft{color:#a5212d;background:#fff0f2}.btn:disabled{opacity:.5;cursor:not-allowed}.btn-block{width:100%}.login-links{display:flex;justify-content:center;margin-top:12px}.link-btn{border:0;background:transparent;color:var(--navy);font-weight:800;padding:8px;text-decoration:underline;text-underline-offset:3px}.login-note{margin:12px 0 0;color:var(--muted);font-size:.8rem;line-height:1.6;text-align:center}.password-help{margin:-5px 0 13px;color:var(--muted);font-size:.78rem;line-height:1.5}
     .alert{padding:11px 13px;border-radius:13px;margin:12px 0;font-size:.88rem;line-height:1.5}.alert-error{color:#9f2330;background:#fff0f2;border:1px solid #ffd1d6}.alert-success{color:#0b704c;background:#eaf9f2;border:1px solid #bdebd7}.alert-info{color:#174f86;background:#eaf3fb;border:1px solid #cfe2f3}
     .summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.summary-card{padding:15px}.summary-card span{display:block;color:var(--muted);font-size:.77rem;font-weight:700}.summary-card strong{display:block;margin-top:5px;font-size:1.55rem;color:var(--navy)}
     .toolbar{padding:14px;margin-bottom:14px}.toolbar-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.search{flex:1;min-width:220px}.toolbar .input{margin:0}.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px}.filter-btn{border:1px solid var(--line);border-radius:12px;background:#fff;color:#53677b;padding:9px 8px;font-weight:800;font-size:.8rem}.filter-btn.active{color:#fff;background:var(--navy);border-color:var(--navy)}
@@ -30,7 +30,7 @@
 <body>
 <header id="topbar" class="topbar hidden">
   <div class="topbar-inner">
-    <img class="logo" src="./icons/icon-192.png?v=icon2" alt="">
+    <img class="logo" src="./icons/icon-192.png?v=auth104" alt="">
     <div class="top-title"><h1>จัดการคู่มือคัดกรองผู้บริจาคโลหิต</h1><p id="userLine">กำลังตรวจสอบสิทธิ์…</p></div>
     <div class="top-actions">
       <button id="openPublicBtn" class="icon-btn" title="เปิดแอปคู่มือ" aria-label="เปิดแอปคู่มือ">↗</button>
@@ -42,13 +42,37 @@
 <main class="page">
   <section id="loginView" class="login-wrap">
     <div class="login-card card">
-      <div class="login-head"><img src="./icons/icon-192.png?v=icon2" alt=""><h2>เข้าสู่ระบบจัดการข้อมูล</h2><p>สำหรับมัสและแพทย์ที่ได้รับสิทธิ์เท่านั้น</p></div>
+      <div class="login-head"><img src="./icons/icon-192.png?v=auth104" alt=""><h2>เข้าสู่ระบบจัดการข้อมูล</h2><p>สำหรับมัสและแพทย์ที่ได้รับสิทธิ์เท่านั้น</p></div>
       <div id="configWarning" class="alert alert-error hidden">ยังไม่ได้ตั้งค่า Supabase ในไฟล์ config.js</div>
       <form id="loginForm">
         <div class="field"><label for="email">อีเมล</label><input id="email" class="input" type="email" autocomplete="username" required></div>
         <div class="field"><label for="password">รหัสผ่าน</label><input id="password" class="input" type="password" autocomplete="current-password" required></div>
         <div id="loginError" class="alert alert-error hidden"></div>
         <button id="loginBtn" class="btn btn-primary btn-block" type="submit">เข้าสู่ระบบ</button>
+      </form>
+      <div class="alert alert-info" style="margin-top:14px">
+        <strong>บัญชีสำหรับเข้าสู่ระบบ</strong><br><br>
+        หากเคยใช้งานระบบ EQA และประเมินความสามารถแล้ว<br>
+        ให้ใช้อีเมลและรหัสผ่านเดียวกันในการเข้าสู่ระบบ<br><br>
+        สำหรับผู้ใช้งานครั้งแรก<br>
+        รหัสผ่านเริ่มต้นคือ <b>CNMI@</b> ตามด้วยรหัสพนักงาน<br><br>
+        เมื่อเข้าสู่ระบบครั้งแรก ระบบจะให้ตั้งรหัสผ่านใหม่<br>
+        หากจำรหัสผ่านไม่ได้ กรุณาติดต่อผู้ดูแลระบบ
+      </div>
+    </div>
+  </section>
+
+  <section id="setPasswordView" class="login-wrap hidden">
+    <div class="login-card card">
+      <div class="login-head"><img src="./icons/icon-192.png?v=auth104" alt=""><h2>ตั้งรหัสผ่านใหม่</h2><p>ต้องเปลี่ยนรหัสผ่านชั่วคราวก่อนเข้าใช้ระบบ</p></div>
+      <div class="alert alert-info">รหัสผ่านใหม่นี้เป็นรหัสของบัญชี Supabase เดียวกัน หากใช้อีเมลนี้กับแอป EQA หรือแอปอื่นในโปรเจกต์เดียวกัน ให้ใช้รหัสใหม่เดียวกันด้วย</div>
+      <form id="setPasswordForm">
+        <div class="field"><label for="newPassword">รหัสผ่านใหม่</label><input id="newPassword" class="input" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="field"><label for="confirmPassword">ยืนยันรหัสผ่านใหม่</label><input id="confirmPassword" class="input" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="password-help">อย่างน้อย 8 ตัวอักษร และต้องไม่ใช้รหัสผ่านรูปแบบ CNMI@ ตามด้วยรหัสพนักงาน</div>
+        <div id="setPasswordError" class="alert alert-error hidden"></div>
+        <button id="setPasswordBtn" class="btn btn-primary btn-block" type="submit">บันทึกรหัสผ่านใหม่และเข้าใช้งาน</button>
+        <div class="login-links"><button id="cancelPasswordBtn" class="link-btn" type="button">ออกจากระบบ</button></div>
       </form>
     </div>
   </section>
@@ -101,7 +125,7 @@
 <script src="./config.js"></script>
 <script>
 'use strict';
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.0.4';
 const GROUPS=['คุณสมบัติทั่วไป','ร่างกายพื้นฐาน','สุขภาพและโรคประจำตัว','ยาและอาหารเสริม','วัคซีน','โรคติดเชื้อ','หัตถการและการผ่าตัด','พฤติกรรมและความเสี่ยง','สุขภาพสตรี','การเดินทาง'];
 const STATUSES=[['all','ทั้งหมด'],['draft','ฉบับร่าง'],['pending_review','รอตรวจสอบ'],['returned','ส่งกลับแก้ไข'],['published','เผยแพร่แล้ว'],['archived','ยกเลิกใช้งาน']];
 const STATUS_LABEL={draft:'ฉบับร่าง',pending_review:'รอตรวจสอบ',returned:'ส่งกลับแก้ไข',published:'เผยแพร่แล้ว',archived:'ยกเลิกใช้งาน'};
@@ -126,11 +150,18 @@ function loadSession(){try{session=JSON.parse(localStorage.getItem('donorGuideAd
 async function refreshSession(){if(!session?.refresh_token)return false;try{const s=await authRequest('token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})});saveSession(s);return true}catch{return false}}
 async function ensureSession(){loadSession();if(!session)return false;const expiresAt=(session.expires_at||0)*1000;if(expiresAt&&Date.now()>expiresAt-60000){return await refreshSession()}return true}
 
+function hideAuthViews(){['loginView','setPasswordView'].forEach(id=>$(id).classList.add('hidden'))}
+function showLoginView(){hideAuthViews();$('loginView').classList.remove('hidden')}
+function showSetPasswordView(){hideAuthViews();$('setPasswordView').classList.remove('hidden');$('setPasswordError').classList.add('hidden');setTimeout(()=>$('newPassword').focus(),0)}
+function friendlyAuthError(message=''){const m=String(message).toLowerCase();if(m.includes('invalid login credentials'))return'อีเมลหรือรหัสผ่านไม่ถูกต้อง';if(m.includes('email not confirmed'))return'อีเมลนี้ยังไม่ได้ยืนยัน กรุณาเปิดลิงก์ในอีเมลก่อน';if(m.includes('rate limit'))return'มีการขอลิงก์ถี่เกินไป กรุณารอสักครู่แล้วลองใหม่';if(m.includes('expired'))return'ลิงก์หมดอายุแล้ว กรุณาขอลิงก์ใหม่';return message||'ดำเนินการไม่สำเร็จ กรุณาลองใหม่'}
 async function login(email,password){const s=await authRequest('token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});if(!s.expires_at)s.expires_at=Math.floor(Date.now()/1000)+(s.expires_in||3600);saveSession(s);await enterApp()}
-function logout(show=true){localStorage.removeItem('donorGuideAdminSession');session=null;roleInfo=null;items=[];$('topbar').classList.add('hidden');$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');if(show)toast('ออกจากระบบแล้ว')}
+async function getUserByToken(accessToken){const c=getConfig();const r=await fetch(`${c.SUPABASE_URL}/auth/v1/user`,{headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:`Bearer ${accessToken}`}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.msg||data.message||`HTTP ${r.status}`);return data}
+async function updateOwnPassword(password){if(!session?.access_token)throw new Error('ไม่พบเซสชันผู้ใช้งาน กรุณาเข้าสู่ระบบใหม่');const c=getConfig();const r=await fetch(`${c.SUPABASE_URL}/auth/v1/user`,{method:'PUT',headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:`Bearer ${session.access_token}`,'Content-Type':'application/json'},body:JSON.stringify({password})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.msg||data.message||`HTTP ${r.status}`);if(data?.id){session.user=data;saveSession(session)}return data}
+async function completeFirstPasswordChange(){await rest('rpc/donor_guide_complete_password_change',{method:'POST',body:'{}'});if(roleInfo)roleInfo.must_change_password=false}
+function logout(show=true){localStorage.removeItem('donorGuideAdminSession');session=null;roleInfo=null;items=[];$('topbar').classList.add('hidden');$('appView').classList.add('hidden');showLoginView();if(show)toast('ออกจากระบบแล้ว')}
 
-async function getRole(){const uid=session?.user?.id;if(!uid)throw new Error('ไม่พบบัญชีผู้ใช้');const rows=await rest(`donor_guide_user_roles?user_id=eq.${encodeURIComponent(uid)}&is_active=eq.true&select=role,display_name&limit=1`,{method:'GET'});if(!rows?.length)throw new Error('บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน');if(!['owner','physician'].includes(rows[0].role))throw new Error('สิทธิ์ของบัญชีไม่ถูกต้อง');return rows[0]}
-async function enterApp(){try{roleInfo=await getRole();$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('topbar').classList.remove('hidden');$('userLine').textContent=`${roleInfo.display_name||session.user.email} · ${roleInfo.role==='physician'?'แพทย์ผู้อนุมัติ':'ผู้ดูแลข้อมูล'}`;$('reviewField').classList.toggle('hidden',roleInfo.role!=='physician');await loadItems()}catch(e){logout(false);$('loginError').textContent=e.message;$('loginError').classList.remove('hidden')}}
+async function getRole(){const uid=session?.user?.id;if(!uid)throw new Error('ไม่พบบัญชีผู้ใช้');const rows=await rest(`donor_guide_user_roles?user_id=eq.${encodeURIComponent(uid)}&is_active=eq.true&select=role,display_name,must_change_password&limit=1`,{method:'GET'});if(!rows?.length)throw new Error('บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน');if(!['owner','physician'].includes(rows[0].role))throw new Error('สิทธิ์ของบัญชีไม่ถูกต้อง');return rows[0]}
+async function enterApp(){try{roleInfo=await getRole();if(roleInfo.must_change_password){$('appView').classList.add('hidden');$('topbar').classList.add('hidden');showSetPasswordView();return}hideAuthViews();$('appView').classList.remove('hidden');$('topbar').classList.remove('hidden');$('userLine').textContent=`${roleInfo.display_name||session.user.email} · ${roleInfo.role==='physician'?'แพทย์ผู้อนุมัติ':'ผู้ดูแลข้อมูล'}`;$('reviewField').classList.toggle('hidden',roleInfo.role!=='physician');await loadItems()}catch(e){logout(false);$('loginError').textContent=e.message;$('loginError').classList.remove('hidden')}}
 
 async function loadItems(){clearMessage();$('itemList').innerHTML='<div class="card empty">กำลังเปิดข้อมูล…</div>';try{items=await rest('donor_guide_items?select=*&order=updated_at.desc&limit=1000',{method:'GET'})||[];render()}catch(e){showError(`เปิดข้อมูลไม่สำเร็จ: ${e.message}`);$('itemList').innerHTML=''}}
 function renderFilters(){$('filters').innerHTML=STATUSES.map(([key,label])=>`<button class="filter-btn ${activeStatus===key?'active':''}" data-status="${key}" type="button">${label}</button>`).join('');$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeStatus=b.dataset.status;render()})}
@@ -155,7 +186,9 @@ async function sendReview(id){await rest(`donor_guide_items?id=eq.${encodeURICom
 async function returnItem(id){const note=prompt('ระบุสิ่งที่ต้องแก้ไข');if(note===null)return;await rest(`donor_guide_items?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify({status:'returned',review_notes:note||'ส่งกลับแก้ไข'})});await loadItems();toast('ส่งกลับแก้ไขแล้ว')}
 async function handleAction(act,id){clearMessage();try{const x=items.find(i=>i.id===id);if(!x)return;if(act==='edit'){if(['published','archived'].includes(x.status)){const draft=await createRevision(id);fillForm(draft)}else fillForm(x)}if(act==='review')await sendReview(id);if(act==='publish'){if(!confirm('ยืนยันอนุมัติและเผยแพร่ข้อมูลนี้?'))return;await publishItem(id)}if(act==='return')await returnItem(id);if(act==='archive')await archiveItem(id)}catch(e){showError(e.message)}}
 
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').classList.add('hidden');$('loginBtn').disabled=true;try{await login($('email').value.trim(),$('password').value)}catch(err){$('loginError').textContent=err.message;$('loginError').classList.remove('hidden')}finally{$('loginBtn').disabled=false}})
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').classList.add('hidden');$('loginBtn').disabled=true;try{await login($('email').value.trim(),$('password').value)}catch(err){$('loginError').textContent=friendlyAuthError(err.message);$('loginError').classList.remove('hidden')}finally{$('loginBtn').disabled=false}})
+$('setPasswordForm').addEventListener('submit',async e=>{e.preventDefault();const p1=$('newPassword').value,p2=$('confirmPassword').value;$('setPasswordError').classList.add('hidden');if(p1.length<8){$('setPasswordError').textContent='รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร';$('setPasswordError').classList.remove('hidden');return}if(/^CNMI@/i.test(p1)){$('setPasswordError').textContent='รหัสผ่านใหม่ต้องไม่ใช้รูปแบบ CNMI@ ตามด้วยรหัสพนักงาน';$('setPasswordError').classList.remove('hidden');return}if(p1!==p2){$('setPasswordError').textContent='รหัสผ่านทั้งสองช่องไม่ตรงกัน';$('setPasswordError').classList.remove('hidden');return}$('setPasswordBtn').disabled=true;try{await updateOwnPassword(p1);await completeFirstPasswordChange();$('newPassword').value='';$('confirmPassword').value='';toast('ตั้งรหัสผ่านใหม่สำเร็จ');await enterApp()}catch(err){$('setPasswordError').textContent=friendlyAuthError(err.message);$('setPasswordError').classList.remove('hidden')}finally{$('setPasswordBtn').disabled=false}})
+$('cancelPasswordBtn').onclick=()=>logout();
 $('logoutBtn').onclick=()=>logout();$('openPublicBtn').onclick=()=>window.open(getConfig().PUBLIC_APP_URL||'../','_blank','noopener');$('refreshBtn').onclick=loadItems;$('newBtn').onclick=()=>fillForm(blankItem());$('closeModal').onclick=closeModal;$('editModal').onclick=e=>{if(e.target===$('editModal'))closeModal()};$('searchInput').oninput=e=>{searchText=e.target.value;renderList()};
 $('itemForm').addEventListener('submit',async e=>{e.preventDefault();try{await saveForm('draft')}catch(err){alert(err.message)}});$('saveAndReviewBtn').onclick=async()=>{try{await saveForm('pending_review')}catch(err){alert(err.message)}};
 $('majorGroup').innerHTML=GROUPS.map(g=>`<option value="${g}">${g}</option>`).join('');
