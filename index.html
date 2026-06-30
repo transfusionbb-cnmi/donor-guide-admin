@@ -8,6 +8,7 @@
   <link rel="manifest" href="./manifest.webmanifest?v=auth104">
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=auth104">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=auth104">
+  <link rel="stylesheet" href="./install-helper.css?v=pwa105">
   <style>
     :root{--navy:#174f86;--deep:#123b67;--blue:#3379ba;--red:#d83340;--green:#13825a;--amber:#a76600;--bg:#f2f6fb;--card:#fff;--text:#263443;--muted:#718093;--line:#dfe7f0;--shadow:0 12px 30px rgba(25,63,101,.11);--radius:20px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
@@ -196,5 +197,6 @@ $('majorGroup').innerHTML=GROUPS.map(g=>`<option value="${g}">${g}</option>`).jo
 (async function init(){if(!configured()){$('configWarning').classList.remove('hidden');$('loginBtn').disabled=true;return}if(await ensureSession())await enterApp()})();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+  <script src="./install-helper.js?v=pwa105"></script>
 </body>
 </html>
